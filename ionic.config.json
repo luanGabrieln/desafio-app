@@ -1,0 +1,7 @@
+{
+  "name": "desafio-app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
