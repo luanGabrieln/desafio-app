@@ -1,3 +1,28 @@
-<ion-app>
-  <ion-router-outlet></ion-router-outlet>
-</ion-app>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Clima Atual</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-input [(ngModel)]="input" placeholder="Digite CEP ou cidade"></ion-input>
+  </ion-item>
+  <ion-button expand="block" (click)="buscarClima()">Buscar</ion-button>
+
+  <ion-spinner *ngIf="loading" class="ion-margin"></ion-spinner>
+  <p *ngIf="error" class="erro">{{ error }}</p>
+
+  <ion-card *ngIf="weather">
+    <ion-card-header>
+      <ion-card-title>{{ weather.city }}</ion-card-title>
+      <ion-card-subtitle>{{ weather.datetime }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Temperatura:</strong> {{ weather.temp }} °C</p>
+      <p><strong>Condição:</strong> {{ weather.condition }}</p>
+      <p><strong>Umidade:</strong> {{ weather.humidity }}%</p>
+      <p><strong>Vento:</strong> {{ weather.wind }} km/h</p>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
